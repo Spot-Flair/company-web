@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2678400, // 31 days: the stock pictures never change
-    remotePatterns: [{ protocol: "https", hostname: "images.pexels.com", pathname: "/photos/**" }, { protocol: "https", hostname: "images.pexels.com", pathname: "/videos/**" }],
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }, { protocol: "https", hostname: "images.pexels.com", pathname: "/photos/**" }, { protocol: "https", hostname: "images.pexels.com", pathname: "/videos/**" }],
   },
   async headers() {
     return [

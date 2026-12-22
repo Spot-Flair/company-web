@@ -5,7 +5,7 @@ import Link from "next/link";
 import Media from "@/components/ui/Media";
 import Pagination from "@/features/blog/components/Pagination";
 import { ArrowUpRight } from "@/components/ui/Icons";
-import { posts, readTime } from "@/features/blog/data";
+import { readTime, type Post } from "@/features/blog/data";
 import { site } from "@/data/site";
 import PostSummary from "./PostSummary";
 import ExternalLink from "@/components/ui/ExternalLink";
@@ -13,11 +13,10 @@ import { pad2 } from "@/lib/format";
 import "@/features/blog/components/Journal.css";
 
 const PER_PAGE = 5;
-const [featured, ...rest] = posts;
-const topics = [...new Set(posts.map((p) => p.topic))].map((name) => ({ name, count: posts.filter((p) => p.topic === name).length }));
-
 /** "Blog standard": featured card and article rows beside a searchable sidebar. */
-export default function Journal() {
+export default function Journal({ posts }: { posts: Post[] }) {
+  const [featured, ...rest] = posts;
+  const topics = [...new Set(posts.map((p) => p.topic))].map((name) => ({ name, count: posts.filter((p) => p.topic === name).length }));
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState("");
   const [page, setPage] = useState(0);
@@ -38,9 +37,9 @@ export default function Journal() {
   return (
     <div className="container jr">
       <div ref={list} className="jr-main">
-        {!filtering && page === 0 && (
+        {!filtering && page === 0 && featured && (
           <Link href={`/blog/${featured.slug}`} className="jr-feature" data-cursor="Read post">
-            <Media tone={featured.tone} sizes="(max-width: 1023px) 100vw, 65vw" sx={{ position: "absolute", inset: 0, height: "100%" }} />
+            <Media tone={featured.tone} src={featured.cover} sizes="(max-width: 1023px) 100vw, 65vw" sx={{ position: "absolute", inset: 0, height: "100%" }} />
             <div className="jr-over">
               <div>
                 <h2>{featured.title}</h2>
@@ -64,7 +63,9 @@ export default function Journal() {
             </li>
           ))}
         </ul>
-        {matches.length === 0 && <p className="muted" role="status">No articles match your search.</p>}
+        {matches.length === 0 && (filtering || !featured) && (
+          <p className="muted" role="status">{filtering ? "No articles match your search." : "New articles are coming soon."}</p>
+        )}
         <Pagination page={page} pages={pages} onPage={go} />
       </div>
 
@@ -90,7 +91,7 @@ export default function Journal() {
             {rest.slice(0, 3).map((p) => (
               <li key={p.slug}>
                 <Link href={`/blog/${p.slug}`} data-cursor="Read post">
-                  <Media tone={p.tone} ratio="1/1" sizes="120px" />
+                  <Media tone={p.tone} src={p.cover} ratio="1/1" sizes="120px" />
                   <span>
                     <span className="mono muted">{p.topic}</span>
                     <b>{p.title}</b>

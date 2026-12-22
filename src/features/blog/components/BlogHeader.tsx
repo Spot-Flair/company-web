@@ -1,10 +1,11 @@
 import Breadcrumb from "@/components/ui/Breadcrumb";
-import { posts } from "@/features/blog/data";
+import { getPosts } from "@/features/blog/posts";
 import "./BlogHeader.css";
 
-const tags = [...new Set(posts.flatMap((p) => p.tags))].slice(0, 9);
+export default async function BlogHeader() {
+  const posts = await getPosts();
+  const tags = [...new Set(posts.flatMap((p) => p.tags))].slice(0, 9);
 
-export default function BlogHeader() {
   return (
     <header className="container jh">
       <Breadcrumb current="Blog" />

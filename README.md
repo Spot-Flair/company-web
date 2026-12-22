@@ -53,8 +53,7 @@ Rules of thumb: a route file imports from `features/` and `components/`; `compon
 | --- | --- |
 | Email, social links, menu, footer links | `src/data/site.ts` |
 | Projects | `src/features/works/data.ts` |
-| Blog posts: title, summary, date | `src/features/blog/data.ts` |
-| Blog posts: full text | `src/features/blog/articles.ts` |
+| Blog posts | Sanity Studio (see "Blog and Sanity" below) |
 | Services | `src/features/services/data.ts` |
 | Client reviews | `src/features/testimonials/data.ts` |
 | Office address and phone | `src/features/contact/data.ts` |
@@ -71,3 +70,16 @@ Pages are Server Components. They opt in to scroll animation with data attribute
 - Connect the contact and comment forms to a backend; today they send nothing.
 - Replace demo reviews and comments, then set `isDemo` to `false`.
 - Replace the concept projects and stock media with your own.
+
+## Blog and Sanity
+
+Writers publish in Sanity (project `kaub0v3s`, dataset `production`). The site reads it in
+`src/features/blog/posts.ts` and refreshes about once a minute, with no redeploy.
+
+The Studio is its own app, in `../studio-spotflair-blog`:
+
+1. Create it: `npm create sanity@latest -- --project kaub0v3s --dataset production --template clean --typescript --output-path studio-spotflair-blog` (run one folder above this one).
+2. Copy `sanity-setup/schemaTypes/*` into its `schemaTypes/` folder.
+3. `npm run dev` to try it, `npx sanity deploy` to put it online for writers.
+
+`sanity-setup/schemaTypes` is the starting copy; after step 2, edit the fields in the Studio.

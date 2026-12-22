@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageFrame from "@/components/layout/PageFrame";
 import ParallaxBand from "@/components/sections/ParallaxBand";
-import NewsPreview from "@/features/blog/components/NewsPreview";
+import LatestNews from "@/features/blog/components/LatestNews";
 import HomeHero from "@/features/home/components/HomeHero";
 import Industries from "@/features/home/components/Industries";
 import Intro from "@/features/home/components/Intro";
@@ -30,7 +30,7 @@ export default function HomePage() {
       <ParallaxBand drift src={banners.meeting} alt="A team discussing a project around a table" />
       <ClientWords />
       <ParallaxBand drift src={banners.studio} alt="Developers working at their computers" />
-      <NewsPreview />
+      <LatestNews />
       <PageFrame />
     </>
   );

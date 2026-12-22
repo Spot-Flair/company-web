@@ -5,7 +5,7 @@ import PageFrame from "@/components/layout/PageFrame";
 import Studio from "@/features/about/components/Studio";
 import Principles from "@/features/about/components/Principles";
 import People from "@/features/about/components/People";
-import NewsPreview from "@/features/blog/components/NewsPreview";
+import LatestNews from "@/features/blog/components/LatestNews";
 import { videos } from "@/data/media";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,7 +28,7 @@ export default function AboutPage() {
       <Studio />
       <Principles />
       <People />
-      <NewsPreview />
+      <LatestNews />
       <PageFrame />
     </>
   );

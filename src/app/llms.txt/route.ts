@@ -1,11 +1,13 @@
-import { posts } from "@/features/blog/data";
+import { getPosts } from "@/features/blog/posts";
 import { faqs } from "@/features/faq/data";
 import { capabilities } from "@/features/services/data";
 import { nav, site } from "@/data/site";
 import { absoluteUrl } from "@/lib/seo";
 
 /** Plain-text summary of the site for AI assistants (https://llmstxt.org), built from the same data as the pages. */
-export function GET() {
+export async function GET() {
+  const posts = await getPosts();
+
   const text = [
     `# ${site.name}`,
     `> ${site.description}`,

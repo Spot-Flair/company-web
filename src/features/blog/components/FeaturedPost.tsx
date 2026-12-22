@@ -9,7 +9,7 @@ import "./FeaturedPost.css";
 export default function FeaturedPost({ post }: { post: Post }) {
   return (
     <section className="ch">
-      <Media tone={post.tone} sizes="100vw" eager data-parallax="0.08" sx={{ position: "absolute", inset: "-8% 0", height: "116%", zIndex: -2 }} />
+      <Media tone={post.tone} src={post.cover} sizes="100vw" eager data-parallax="0.08" sx={{ position: "absolute", inset: "-8% 0", height: "116%", zIndex: -2 }} />
       <div className="ch-shade" />
       <div className="container ch-crumb">
         <Breadcrumb current="Blog" />

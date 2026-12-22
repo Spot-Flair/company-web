@@ -1,85 +1,73 @@
 import { Fragment } from "react";
 import Link from "next/link";
+import { PortableText, toPlainText, type PortableTextBlock, type PortableTextComponents } from "@portabletext/react";
 import Media from "@/components/ui/Media";
-import { altFor } from "@/data/media";
-import type { Article } from "@/features/blog/articles";
+import type { Block } from "@/features/blog/portable";
 
-function Shot({ src, ratio = "3/2" }: { src: string; ratio?: string }) {
+type Figure = { src?: string; alt?: string; caption?: string };
+
+function Shot({ src, alt, caption, ratio = "3/2" }: Figure & { ratio?: string }) {
+  if (!src) return null;
   return (
     <figure className="art-shot" data-reveal>
-      <Media src={src} alt={altFor(src)} ratio={ratio} sizes="(max-width: 1023px) 100vw, 55vw" />
-      <figcaption className="mono">Stock photo</figcaption>
+      <Media src={src} alt={alt ?? ""} ratio={ratio} sizes="(max-width: 1023px) 100vw, 55vw" />
+      {caption && <figcaption className="mono">{caption}</figcaption>}
     </figure>
   );
 }
 
-const anchor = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const anchor = (block: PortableTextBlock) => toPlainText(block).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** Lays out one article: lead, contents, then its six sections. */
-export default function ArticleBody({ intro, article }: { intro: string; article: Article }) {
-  const { first, points, steps, risks, gains, final, shots } = article;
-  const heading = (title: string) => <h2 id={anchor(title)}>{title}</h2>;
-
-  return (
-    <>
-      <p className="art-lead" data-reveal>
-        {intro} <span>{article.lead}</span>
-      </p>
-      <p>{article.opening}</p>
-
-      <nav className="art-toc" aria-label="Table of contents">
-        <p className="mono muted">/ Table of contents:</p>
-        {[first, points, steps, risks, gains, final].map(({ title }) => (
-          <a key={title} href={`#${anchor(title)}`}>{title}</a>
-        ))}
-      </nav>
-
-      {heading(first.title)}
-      <p>{first.text}</p>
+/** How each kind of Sanity block is drawn. */
+const components: PortableTextComponents = {
+  block: {
+    h2: ({ children, value }) => <h2 id={anchor(value)}>{children}</h2>,
+  },
+  marks: {
+    link: ({ children, value }) => <Link href={value?.href ?? "#"}>{children}</Link>,
+  },
+  types: {
+    quote: ({ value }: { value: { lead: string; rest?: string } }) => (
       <blockquote className="art-quote">
-        <p>{first.quote[0]} <span>{first.quote[1]}</span></p>
+        <p>{value.lead} <span>{value.rest}</span></p>
         <cite className="mono muted">/ SpotFlair team</cite>
       </blockquote>
-      <p>{first.after}</p>
-
-      {heading(points.title)}
-      <p>{points.intro}</p>
-      <ol>
-        {points.items.map(([point, ...details]) => (
-          <li key={point}>
-            {point}
-            <ul>{details.map((d) => <li key={d}>{d}</li>)}</ul>
-          </li>
-        ))}
-      </ol>
-
-      <Shot src={shots[0]} />
-
-      {heading(steps.title)}
-      <p>{steps.intro}</p>
-      {steps.items.map(([title, text]) => (
-        <Fragment key={title}>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </Fragment>
-      ))}
-
+    ),
+    figure: ({ value }: { value: Figure }) => <Shot {...value} />,
+    imagePair: ({ value }: { value: { left?: Figure; right?: Figure } }) => (
       <div className="art-pair">
-        <Shot src={shots[1]} ratio="1/1" />
-        <Shot src={shots[2]} ratio="1/1" />
+        <Shot {...value.left} ratio="1/1" />
+        <Shot {...value.right} ratio="1/1" />
       </div>
+    ),
+  },
+};
 
-      {heading(risks.title)}
-      {risks.items.map(([title, text]) => (
-        <p key={title}><strong>{title}</strong> {text}</p>
-      ))}
+const isHeading = (block: Block) => block._type === "block" && (block as PortableTextBlock).style === "h2";
 
-      {heading(gains.title)}
-      <p>{gains.intro}</p>
-      <ul>{gains.items.map((item) => <li key={item}>{item}</li>)}</ul>
+/** Lays out one article: lead, opening, contents (built from the section headings), then the text. */
+export default function ArticleBody({ intro, lead, body }: { intro: string; lead: string; body: Block[] }) {
+  const headings = body.filter(isHeading) as PortableTextBlock[];
+  const start = body.findIndex(isHeading);
+  const cut = start < 0 ? body.length : start;
 
-      {heading(final.title)}
-      <p>{final.text} <Link href="/contact">send us a line</Link>.</p>
-    </>
+  return (
+    <Fragment>
+      <p className="art-lead" data-reveal>
+        {intro} <span>{lead}</span>
+      </p>
+      <PortableText value={body.slice(0, cut)} components={components} />
+
+      {headings.length > 1 && (
+        <nav className="art-toc" aria-label="Table of contents">
+          <p className="mono muted">/ Table of contents:</p>
+          {headings.map((h) => (
+            <a key={h._key} href={`#${anchor(h)}`}>{toPlainText(h)}</a>
+          ))}
+        </nav>
+      )}
+
+      <PortableText value={body.slice(cut)} components={components} />
+    </Fragment>
   );
 }

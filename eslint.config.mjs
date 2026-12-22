@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Files copied into the separate Sanity Studio, which has its own tooling.
+    "sanity-setup/**",
   ]),
 ]);
 

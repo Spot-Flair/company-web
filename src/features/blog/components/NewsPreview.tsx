@@ -6,13 +6,11 @@ import { useRouter } from "next/navigation";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import Media from "@/components/ui/Media";
 import PostSummary from "./PostSummary";
-import { posts } from "@/features/blog/data";
+import type { Post } from "@/features/blog/data";
 import "@/features/blog/components/NewsPreview.css";
 
-const picks = [posts[1], posts[2]];
-
 /** Article list. On a mouse, a tilted picture follows the pointer over the hovered row. */
-export default function NewsPreview() {
+export default function NewsPreview({ picks }: { picks: Post[] }) {
   const float = useRef<HTMLDivElement>(null);
   const move = useRef<Record<"x" | "y" | "r", gsap.QuickToFunc> | null>(null);
   const [active, setActive] = useState<number | null>(null);
@@ -79,7 +77,7 @@ export default function NewsPreview() {
           <li key={p.slug} className="line-top" data-reveal>
             <Link href={`/blog/${p.slug}`} className="np-row" data-cursor-tone="hidden" onPointerMove={(e) => follow(e, i)} onClick={(e) => open(e, `/blog/${p.slug}`)}>
               <PostSummary post={p} classes={{ meta: "np-meta", title: "np-name", text: "np-text" }} />
-              <Media tone={p.tone} ratio="4/3" sizes="100vw" sx={{ display: { md: "none" } }} />
+              <Media tone={p.tone} src={p.cover} ratio="4/3" sizes="100vw" sx={{ display: { md: "none" } }} />
             </Link>
           </li>
         ))}
@@ -91,7 +89,7 @@ export default function NewsPreview() {
       <div ref={float} className="np-float" data-on={active !== null} aria-hidden="true">
         <div className="np-pic">
           {picks.map((p, i) => (
-            <Media key={p.slug} tone={p.tone} sizes="420px" sx={{ position: "absolute", inset: 0, height: "100%", opacity: active === i ? 1 : 0 }} />
+            <Media key={p.slug} tone={p.tone} src={p.cover} sizes="420px" sx={{ position: "absolute", inset: 0, height: "100%", opacity: active === i ? 1 : 0 }} />
           ))}
           <span className="mono">Read<br />post</span>
         </div>

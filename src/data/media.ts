@@ -68,8 +68,9 @@ const altBySrc = new Map(Object.entries(photos).map(([key, src]) => [src, photoA
 
 export const altFor = (src: string) => altBySrc.get(src) ?? "";
 
-/** The same photo cropped by the CDN to an exact size, for share cards and structured data. */
-export const cropped = (src: string, width: number, height: number) => src.replace(/&w=\d+.*$/, `&w=${width}&h=${height}&fit=crop`);
+/** The same photo cropped by its CDN (Pexels or Sanity) to an exact size, for share cards and structured data. */
+export const cropped = (src: string, width: number, height: number) =>
+  `${src.replace(/[?&]w=\d+.*$/, "")}${src.includes("cdn.sanity.io") ? "?" : "&"}w=${width}&h=${height}&fit=crop`;
 
 /** Photo used by a `<Media>` slot that is only given a tone. */
 export const tonePhotos: Record<Tone, string> = {

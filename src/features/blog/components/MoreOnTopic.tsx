@@ -37,7 +37,7 @@ export default function MoreOnTopic({ items }: { items: Post[] }) {
         {items.map((p, i) => (
           <Link key={p.slug} href={`/blog/${p.slug}`} className="mt-card" data-cursor="Read post" data-reveal draggable={false}>
             <p className="mono muted">{p.date}</p>
-            <Media tone={p.tone} ratio={i % 3 === 1 ? "3/3.6" : "3/2"} sizes="(max-width: 767px) 80vw, 32vw" />
+            <Media tone={p.tone} src={p.cover} ratio={i % 3 === 1 ? "3/3.6" : "3/2"} sizes="(max-width: 767px) 80vw, 32vw" />
             <CardCaption className="mt-cap" title={p.title} tags={p.tags} />
           </Link>
         ))}
