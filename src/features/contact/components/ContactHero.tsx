@@ -8,7 +8,7 @@ export default function ContactHero() {
       <Breadcrumb current="Contact" />
       <div className="ct-two ct-intro">
         <h1 data-split>
-          Let&apos;s make it
+          Let&apos;s make it{" "}
           <br />
           happen
         </h1>

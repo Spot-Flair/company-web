@@ -3,8 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useGSAP } from "@gsap/react";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import Logo from "@/components/ui/Logo";
 import { ArrowRight } from "@/components/ui/Icons";
 import { nav, site } from "@/data/site";
@@ -34,6 +33,7 @@ export default function MenuOverlay({ open, onClose }: { open: boolean; onClose:
       if (open) {
         document.documentElement.classList.add("menu-open");
         tl.current.play();
+        gsap.set(root.current, { autoAlpha: 1 });
         closeBtn.current?.focus({ preventScroll: true });
       }
     },
@@ -48,6 +48,7 @@ export default function MenuOverlay({ open, onClose }: { open: boolean; onClose:
     if (open) {
       document.documentElement.classList.add("menu-open");
       t.timeScale(1).play();
+      gsap.set(root.current, { autoAlpha: 1 }); // visible at once, so it can take focus
       closeBtn.current?.focus({ preventScroll: true });
     } else {
       t.timeScale(1.4).reverse().eventCallback("onReverseComplete", () => {

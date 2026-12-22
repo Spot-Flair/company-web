@@ -8,7 +8,7 @@ import { theme } from "@/theme/theme";
 export default function ThemeRegistry({ children }: { children: React.ReactNode }) {
   return (
     <AppRouterCacheProvider options={{ enableCssLayer: true }}>
-      <ThemeProvider theme={theme} defaultMode="dark">
+      <ThemeProvider theme={theme}>
         <CssBaseline enableColorScheme />
         {children}
       </ThemeProvider>

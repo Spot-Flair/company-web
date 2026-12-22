@@ -2,8 +2,7 @@
 
 import { useRef } from "react";
 import Box from "@mui/material/Box";
-import { useGSAP } from "@gsap/react";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 
 /** Seamless horizontal loop driven by GSAP (duplicated track, -50% tween). */
 export default function Marquee({
@@ -21,12 +20,22 @@ export default function Marquee({
 
   useGSAP(
     () => {
-      if (prefersReducedMotion() || !track.current) return;
-      gsap.fromTo(
-        track.current,
-        { xPercent: reverse ? -50 : 0 },
-        { xPercent: reverse ? 0 : -50, duration, ease: "none", repeat: -1 },
-      );
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.fromTo(
+          track.current,
+          { xPercent: reverse ? -50 : 0 },
+          {
+            xPercent: reverse ? 0 : -50,
+            duration,
+            ease: "none",
+            repeat: -1,
+            // Only runs while the strip is on screen.
+            scrollTrigger: { trigger: track.current, start: "top bottom", end: "bottom top", toggleActions: "play pause resume pause" },
+          },
+        );
+      });
+      return () => mm.revert();
     },
     { scope: track, dependencies: [duration, reverse] },
   );

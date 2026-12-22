@@ -7,7 +7,7 @@ import { plans } from "@/features/pricing/data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Pricing",
+  title: "Website and software pricing",
   description: "SpotFlair pricing plans for websites, UI/UX design and software development.",
   path: "/pricing",
 });

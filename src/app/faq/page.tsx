@@ -8,7 +8,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { faqs } from "@/features/faq/data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "FAQ",
+  title: "Frequently asked questions",
   description: "Answers about SpotFlair's services, timelines, process, support after launch and technology.",
   path: "/faq",
 });

@@ -5,6 +5,10 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // MUI recommends path imports (`@mui/material/Box`): much faster to compile than the barrel.
+    rules: { "no-restricted-imports": ["error", { patterns: [{ regex: "^@mui/[^/]+$" }] }] },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

@@ -10,7 +10,7 @@ import { capabilities } from "@/features/services/data";
 import { publisher } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services",
+  title: "Software development services",
   description: "Software, web and mobile app development, UI/UX design, cloud and DevOps, generative AI and data engineering.",
   path: "/services",
 });

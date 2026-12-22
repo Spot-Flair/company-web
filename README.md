@@ -14,6 +14,8 @@ npm run typecheck
 - The site address is `https://sortflair.com` (`src/lib/seo.ts`). Canonical links, the sitemap, share cards and structured data all use it; set `NEXT_PUBLIC_SITE_URL` to override it, for example on a staging server.
 - Page titles and descriptions are set with `pageMetadata()` from `src/lib/seo.ts`.
 - `/sitemap.xml`, `/robots.txt`, `/llms.txt`, the share image and the web manifest are generated from `src/app`.
+- Demo reviews, demo comments and placeholder addresses carry `data-nosnippet`, so search and AI answers do not quote them. The review one follows `isDemo`; remove the others when the content is real.
+- Photo descriptions live beside the photos in `src/data/media.ts`; add one for every new photo.
 - Structured data lives in `src/lib/structured-data.ts`. Placeholder social links are left out of it until you replace them.
 
 ## Structure
@@ -39,13 +41,20 @@ src/
 
 Rules of thumb: a route file imports from `features/` and `components/`; `components/layout`, `sections` and `ui` do not depend on a feature. Feature CSS uses a short class prefix (`.pj-`, `.wl-`) because plain CSS files are global.
 
+## Coding conventions
+
+- **GSAP:** import `gsap` and `useGSAP` from `@/lib/gsap`. Animate inside `useGSAP`, put motion under `gsap.matchMedia()` with `MOTION_OK`, and add tweens created later (timers, events) to the context so they are cleaned up. Use `quickTo` for pointer following.
+- **MUI:** import by path (`@mui/material/Box`); lint rejects barrel imports.
+- **SplitText:** split a linked heading inside its link, so screen readers still hear the link text.
+
 ## Editing content
 
 | What | Where |
 | --- | --- |
 | Email, social links, menu, footer links | `src/data/site.ts` |
 | Projects | `src/features/works/data.ts` |
-| Blog posts | `src/features/blog/data.ts` |
+| Blog posts: title, summary, date | `src/features/blog/data.ts` |
+| Blog posts: full text | `src/features/blog/articles.ts` |
 | Services | `src/features/services/data.ts` |
 | Client reviews | `src/features/testimonials/data.ts` |
 | Office address and phone | `src/features/contact/data.ts` |

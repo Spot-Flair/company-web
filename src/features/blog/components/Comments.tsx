@@ -12,7 +12,7 @@ export default function Comments() {
   const name = useRef<HTMLInputElement>(null);
 
   return (
-    <section className="cm" aria-labelledby="cm-title">
+    <section className="cm" aria-labelledby="cm-title" data-nosnippet>
       <h2 id="cm-title" className="cm-h">{demoComments.length} Comments</h2>
       <p className="mono muted cm-demo">Demo data — replace with real comments</p>
       <ul className="cm-list">

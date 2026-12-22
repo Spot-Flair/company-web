@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import Media from "@/components/ui/Media";
 import PostSummary from "./PostSummary";
 import { posts } from "@/features/blog/data";
@@ -14,12 +14,25 @@ const picks = [posts[1], posts[2]];
 /** Article list. On a mouse, a tilted picture follows the pointer over the hovered row. */
 export default function NewsPreview() {
   const float = useRef<HTMLDivElement>(null);
-  const move = useRef<{ x: (v: number) => void; y: (v: number) => void; r: (v: number) => void }>(null);
+  const move = useRef<Record<"x" | "y" | "r", gsap.QuickToFunc> | null>(null);
   const [active, setActive] = useState<number | null>(null);
 
   const router = useRouter();
   const [leaving, setLeaving] = useState(false);
   const timer = useRef<number>(undefined);
+
+  // The followers are created once; pointer events only feed them new values.
+  useGSAP(() => {
+    const el = float.current;
+    if (!el) return;
+    gsap.set(el, { xPercent: -50, yPercent: -50 });
+    move.current = {
+      x: gsap.quickTo(el, "x", { duration: 0.5, ease: "power3" }),
+      y: gsap.quickTo(el, "y", { duration: 0.5, ease: "power3" }),
+      r: gsap.quickTo(el, "rotation", { duration: 0.6, ease: "power3" }),
+    };
+    return () => (move.current = null);
+  });
 
   // The home page stays mounted (hidden) after navigating, so reset on the way out.
   useEffect(
@@ -41,19 +54,13 @@ export default function NewsPreview() {
   };
 
   const follow = (e: React.PointerEvent, i: number) => {
-    const el = float.current;
-    if (!el || e.pointerType !== "mouse") return;
-    if (!move.current) {
-      gsap.set(el, { xPercent: -50, yPercent: -50, x: e.clientX, y: e.clientY });
-      move.current = {
-        x: gsap.quickTo(el, "x", { duration: 0.5, ease: "power3" }),
-        y: gsap.quickTo(el, "y", { duration: 0.5, ease: "power3" }),
-        r: gsap.quickTo(el, "rotation", { duration: 0.6, ease: "power3" }),
-      };
-    }
-    move.current.x(e.clientX);
-    move.current.y(e.clientY);
-    move.current.r(gsap.utils.clamp(-7, 7, (i % 2 ? 2 : -3) + e.movementX * 0.35));
+    const to = move.current;
+    if (!to || e.pointerType !== "mouse") return;
+    // Start at the pointer (not from a corner) when the picture first appears.
+    const from = active === null;
+    to.x(e.clientX, from ? e.clientX : undefined);
+    to.y(e.clientY, from ? e.clientY : undefined);
+    to.r(gsap.utils.clamp(-7, 7, (i % 2 ? 2 : -3) + e.movementX * 0.35));
     if (active !== i) setActive(i);
   };
 
@@ -61,7 +68,7 @@ export default function NewsPreview() {
     <section aria-labelledby="news-title" className="container np">
       <div className="np-head">
         <h2 id="news-title" className="h-lg np-title">
-          <span data-split>Featured</span>
+          <span data-split>Featured</span>{" "}
           <span data-split>news</span>
         </h2>
         <Link href="/blog" className="mono np-all" data-cursor="Blog">[ News overview ]</Link>

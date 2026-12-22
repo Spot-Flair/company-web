@@ -7,7 +7,7 @@ export default function ProjectFeedback() {
   if (!feedback) return null;
 
   return (
-    <section className="container pj-quote" aria-label="Client feedback">
+    <section className="container pj-quote" aria-label="Client feedback" data-nosnippet={isDemo || undefined}>
       <p className="mono muted pj-label">
         / Client&apos;s feedback {isDemo && <DemoBadge className="pj-demo" />}
       </p>

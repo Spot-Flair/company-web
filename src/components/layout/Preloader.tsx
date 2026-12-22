@@ -1,8 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { READY_EVENT, SEEN_KEY } from "@/lib/intro";
 import LogoMark from "@/components/ui/LogoMark";
 import "@/components/layout/Preloader.css";

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Box from "@mui/material/Box";
 import AutoVideo from "@/components/ui/AutoVideo";
-import { photos, type Tone, type Video } from "@/data/media";
+import { tonePhotos, type Tone, type Video } from "@/data/media";
 import type { SxProps, Theme } from "@mui/material/styles";
 
 /**
@@ -24,12 +24,6 @@ const tones: Record<Tone, string> = {
   gold: "linear-gradient(200deg, var(--dim) 0%, var(--bg) 55%, var(--bg-deep) 100%)",
   bonsai: "linear-gradient(220deg, color-mix(in srgb, var(--brand) 70%, var(--bg-deep)) 0%, var(--bg) 55%, var(--bg-deep) 100%)",
   aurora: "linear-gradient(120deg, var(--surface) 0%, var(--bg) 55%, var(--bg-deep) 100%)",
-};
-
-const defaults: Record<Tone, string> = {
-  ink: photos.code, mono: photos.desk, steel: photos.teamTable, sand: photos.developer, fire: photos.coral,
-  crimson: photos.coral, neon: photos.servers, sunset: photos.fluid, forest: photos.codeB, rose: photos.review,
-  gold: photos.wireframe, bonsai: photos.whiteboard, aurora: photos.shapes,
 };
 
 const GRAIN =
@@ -97,7 +91,7 @@ export default function Media({
       {video ? (
         <AutoVideo {...video} sizes={sizes} eager={eager} />
       ) : (
-        <Image src={src ?? defaults[tone]} alt={alt} fill sizes={sizes} {...(eager && { loading: "eager", fetchPriority: "high" })} style={{ objectFit: "cover" }} />
+        <Image src={src ?? tonePhotos[tone]} alt={alt} fill sizes={sizes} {...(eager && { loading: "eager", fetchPriority: "high" })} style={{ objectFit: "cover" }} />
       )}
       {children}
     </Box>

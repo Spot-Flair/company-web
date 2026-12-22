@@ -10,7 +10,7 @@ import { videos } from "@/data/media";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About us",
+  title: "About our software studio",
   description: "Meet SpotFlair, a software startup that designs and builds web, mobile and cloud products for businesses worldwide.",
   path: "/about",
 });

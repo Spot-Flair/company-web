@@ -10,6 +10,7 @@ import ProjectOverview from "@/features/works/components/ProjectOverview";
 import ProjectRows from "@/features/works/components/ProjectRows";
 import ProjectShots from "@/features/works/components/ProjectShots";
 import { projectDetails, works } from "@/features/works/data";
+import { altFor } from "@/data/media";
 import { findBySlug } from "@/lib/collection";
 import { pageMetadata } from "@/lib/seo";
 
@@ -26,8 +27,9 @@ export async function generateMetadata({ params }: PageProps<"/works/[slug]">): 
   if (!work) return {};
   return pageMetadata({
     title: work.title,
-    description: `${work.title}: a SpotFlair design concept covering ${work.tags.join(", ")}. Not a client project.`,
+    description: `${work.challenge[0]} See how SpotFlair would approach it in this design concept.`,
     path: `/works/${work.slug}`,
+    photo: work.photo,
   });
 }
 
@@ -41,14 +43,14 @@ export default async function ProjectPage({ params }: PageProps<"/works/[slug]">
   return (
     <>
       <ProjectHeader work={work} />
-      <ParallaxBand src={work.photo} className="band-slim" />
+      <ParallaxBand src={work.photo} alt={altFor(work.photo)} className="band-slim" />
       <ProjectOverview work={work} />
       <ProjectShots wide={one} pair={[two, three]} />
       <section className="container pj-two">
         <ProjectNote
           label="Challenge"
-          lead="The challenge is to make a data-rich product feel simple."
-          rest="It has to stay fast on any device while leaving room to grow with new features and users."
+          lead={work.challenge[0]}
+          rest={work.challenge[1]}
         />
         <ProjectRows label="Provided services" items={projectDetails.services} />
       </section>
@@ -56,12 +58,12 @@ export default async function ProjectPage({ params }: PageProps<"/works/[slug]">
       <section className="container pj-two">
         <ProjectNote
           label="Solution"
-          lead="We would build it with modern technologies and a focus on flexibility."
-          rest="Clean structure, reusable components and light animation give smooth interactions without giving up speed."
+          lead={work.solution[0]}
+          rest={work.solution[1]}
         />
         <ProjectRows label="Technologies" items={projectDetails.tech} />
       </section>
-      <ParallaxBand src={seven} className="band-slim" />
+      <ParallaxBand src={seven} alt={altFor(seven)} className="band-slim" />
       <ProjectFeedback />
       <NextProject work={next} />
       <PageFrame cta="gallery" footer="minimal" />

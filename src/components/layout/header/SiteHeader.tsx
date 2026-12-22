@@ -32,6 +32,20 @@ export default function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const burger = useRef<HTMLButtonElement>(null);
+
+  // While the menu dialog is open the rest of the page can't be focused or read.
+  useEffect(() => {
+    if (!open) return;
+    const button = burger.current;
+    const behind = document.querySelectorAll<HTMLElement>("body > .skip-link, #main, header");
+    behind.forEach((el) => (el.inert = true));
+    return () => {
+      behind.forEach((el) => (el.inert = false));
+      button?.focus({ preventScroll: true });
+    };
+  }, [open]);
+
   const openMenu = () => { setMounted(true); setOpen(true); };
 
   return (
@@ -47,6 +61,7 @@ export default function SiteHeader() {
             <span className="hello-text" data-scramble-hover>Say hello</span> <ArrowUpRight size={16} />
           </Link>
           <button
+            ref={burger}
             type="button"
             onClick={openMenu}
             onMouseEnter={() => setMounted(true)}

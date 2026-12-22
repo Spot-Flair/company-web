@@ -7,7 +7,7 @@ import Expectations from "@/features/team/components/Expectations";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our team",
+  title: "Our software and design team",
   description: "The designers, developers and strategists behind SpotFlair.",
   path: "/team",
 });

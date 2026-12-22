@@ -1,5 +1,6 @@
 import Media from "@/components/ui/Media";
 import Tags from "@/components/ui/Tags";
+import { altFor } from "@/data/media";
 import { capabilities } from "@/features/services/data";
 import "@/features/services/services.css";
 
@@ -23,7 +24,7 @@ export default function ServiceRows() {
               </p>
             </div>
             <div className="sp-pic" data-reveal>
-              <Media tone={c.tone} src={c.src} sizes="(max-width: 768px) 100vw, 45vw" sx={{ height: "100%" }} />
+              <Media tone={c.tone} src={c.src} alt={altFor(c.src)} sizes="(max-width: 768px) 100vw, 45vw" sx={{ height: "100%" }} />
             </div>
           </div>
         </article>

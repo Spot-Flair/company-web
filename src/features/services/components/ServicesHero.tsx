@@ -16,7 +16,7 @@ export default function ServicesHero() {
       <div className="sp-copy">
         <p className="mono" data-reveal="fade">[ Services ]</p>
         <h1 id="sp-title" data-split>
-          Software built for<br />
+          Software built for{" "}<br />
           <span>businesses worldwide</span>
         </h1>
       </div>

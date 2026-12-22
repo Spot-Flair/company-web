@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { altFor, cropped } from "@/data/media";
 import { site } from "@/data/site";
 
 /**
@@ -18,12 +19,15 @@ type Page = {
   path: string;
   /** Set for blog posts. */
   published?: string;
+  /** Stock or project photo for the share card; the site card is used without it. */
+  photo?: string;
 };
 
 /** Title, description, canonical link and social cards for one page. */
-export function pageMetadata({ title, description, path, published }: Page): Metadata {
+export function pageMetadata({ title, description, path, published, photo }: Page): Metadata {
   const home = path === "/";
   const social = home ? title : `${title} — ${site.name}`;
+  const image = photo ? { url: cropped(photo, 1200, 630), width: 1200, height: 630, alt: altFor(photo) || title } : ogImage;
   return {
     title: home ? { absolute: title } : title,
     description,
@@ -34,9 +38,9 @@ export function pageMetadata({ title, description, path, published }: Page): Met
       url: path,
       siteName: site.name,
       locale: "en_US",
-      images: [ogImage],
+      images: [image],
       ...(published ? { type: "article", publishedTime: published } : { type: "website" }),
     },
-    twitter: { card: "summary_large_image", title: social, description, images: [ogImage.url] },
+    twitter: { card: "summary_large_image", title: social, description, images: [image.url] },
   };
 }

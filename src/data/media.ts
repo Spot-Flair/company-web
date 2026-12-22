@@ -35,6 +35,49 @@ export const photos = {
   phone: "https://images.pexels.com/photos/15092/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1920",
 };
 
+/** What each photo shows, for screen readers and image search. */
+const photoAlts: Record<keyof typeof photos, string> = {
+  officeA: "Developers working at computers in an office",
+  whiteboard: "A woman presenting ideas on a wall to a seated colleague",
+  teamTable: "Four colleagues talking around a table",
+  planning: "Three people reviewing printed charts and sketches at a table",
+  desk: "Three people working in a bright office with laptops",
+  developer: "A developer typing at a desk with two monitors",
+  code: "JavaScript code on a dark screen",
+  codeB: "Code for an asynchronous task queue on a dark screen",
+  designer: "A designer arranging app screens on a monitor",
+  wireframe: "Website wireframes sketched in a notebook beside a phone",
+  screens: "A grid of website layouts on a computer screen",
+  webdev: "A web developer checking a page design on a monitor",
+  coral: "Abstract coral-coloured 3D ribbon",
+  servers: "Server racks with green status lights",
+  datacenter: "An aisle between server cabinets in a data centre",
+  rack: "Close-up of servers in a rack",
+  charts: "Two people pointing at a line chart on a laptop",
+  remote: "A laptop showing a video call",
+  overhead: "A person taking notes during a video call, seen from above",
+  laptop: "Hands typing code on a laptop at a wooden desk",
+  shapes: "Abstract pastel 3D shapes",
+  maze: "Abstract glowing green maze on a blue background",
+  fluid: "Abstract red, blue and white swirling paint",
+  review: "A team leaning over a table to review work together",
+  phone: "A hand holding a smartphone that shows app icons",
+};
+
+const altBySrc = new Map(Object.entries(photos).map(([key, src]) => [src, photoAlts[key as keyof typeof photos]]));
+
+export const altFor = (src: string) => altBySrc.get(src) ?? "";
+
+/** The same photo cropped by the CDN to an exact size, for share cards and structured data. */
+export const cropped = (src: string, width: number, height: number) => src.replace(/&w=\d+.*$/, `&w=${width}&h=${height}&fit=crop`);
+
+/** Photo used by a `<Media>` slot that is only given a tone. */
+export const tonePhotos: Record<Tone, string> = {
+  ink: photos.code, mono: photos.desk, steel: photos.teamTable, sand: photos.developer, fire: photos.coral,
+  crimson: photos.coral, neon: photos.servers, sunset: photos.fluid, forest: photos.codeB, rose: photos.review,
+  gold: photos.wireframe, bonsai: photos.whiteboard, aurora: photos.shapes,
+};
+
 const poster = (file: string) => `https://images.pexels.com/videos/${file}?auto=compress&cs=tinysrgb&w=1280`;
 
 export const videos = {

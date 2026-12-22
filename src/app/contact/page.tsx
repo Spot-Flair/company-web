@@ -8,7 +8,7 @@ import { videos } from "@/data/media";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact",
+  title: "Contact us",
   description: "Tell SpotFlair about your project. We work with clients worldwide.",
   path: "/contact",
 });

@@ -5,7 +5,7 @@ import Journal from "@/features/blog/components/Journal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Blog",
+  title: "Software development blog",
   description: "Practical notes from the SpotFlair team on web development, design, mobile, cloud, data and AI.",
   path: "/blog",
 });

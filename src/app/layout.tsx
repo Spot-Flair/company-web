@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   title: { default: "SpotFlair — Worldwide software development startup", template: "%s — SpotFlair" },
   description: site.description,
   applicationName: site.name,
+  // Lets Google show large pictures beside results.
+  robots: { googleBot: "max-image-preview:large" },
 };
 
 export const viewport: Viewport = {

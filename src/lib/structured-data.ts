@@ -16,13 +16,13 @@ export const organization = {
       "@id": organizationId,
       name: site.name,
       url: siteUrl,
-      logo: absoluteUrl("/brand/logo.svg"),
+      logo: { "@type": "ImageObject", url: absoluteUrl("/brand/logo-mark.png"), width: 512, height: 512 },
       description: site.description,
       areaServed: "Worldwide",
       ...(email && { email }),
       ...(profiles.length > 0 && { sameAs: profiles }),
     },
-    { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: site.name, url: siteUrl, inLanguage: "en", publisher },
+    { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: site.name, alternateName: new URL(siteUrl).hostname, url: siteUrl, inLanguage: "en", publisher },
   ],
 };
 

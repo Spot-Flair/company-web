@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Box from "@mui/material/Box";
 import PageFrame from "@/components/layout/PageFrame";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (

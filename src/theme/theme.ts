@@ -22,11 +22,6 @@ export const theme = createTheme({
   },
   shape: { borderRadius: 0 },
   components: {
-    MuiCssBaseline: {
-      styleOverrides: {
-        body: { backgroundColor: "var(--bg)", color: "var(--fg)" },
-      },
-    },
     MuiButtonBase: { defaultProps: { disableRipple: true } },
   },
 });

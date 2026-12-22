@@ -9,7 +9,7 @@ import { videos } from "@/data/media";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Works",
+  title: "Design and software projects",
   description: "Concept projects showing how SpotFlair designs and builds dashboards, AI assistants, mobile apps and platforms.",
   path: "/works",
 });

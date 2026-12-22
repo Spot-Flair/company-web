@@ -56,18 +56,18 @@ export default function ClientWords() {
     <section aria-labelledby="words-title" className="cw">
       <div className="cw-head">
         <h2 id="words-title" className="h-lg" data-split>
-          Few words
+          Few words{" "}
           <br />
           from our clients
         </h2>
         <p className="cw-platform" data-split>{rating.platform}</p>
         <p className="mono cw-score" data-reveal="fade">
-          {rating.score}/5.0 <span style={{ color: "var(--brand)" }}>★★★★★</span>
+          <span data-nosnippet={isDemo || undefined}>{rating.score}/5.0</span> <span style={{ color: "var(--brand)" }}>★★★★★</span>
         </p>
         {isDemo && <DemoBadge className="cw-demo" />}
       </div>
 
-      <div className="cw-stream">
+      <div className="cw-stream" data-nosnippet={isDemo || undefined}>
         <div className="cw-group cw-g1">
           <Card t={a} className="cw-a" />
           <Card t={b} className="cw-b" />
