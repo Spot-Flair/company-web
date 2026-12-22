@@ -1,0 +1,30 @@
+.pj-head{min-height:min(78svh,48vw);display:flex;flex-direction:column;padding-top:calc(var(--header-h) + 8px);padding-bottom:clamp(28px,3vw,56px)}
+@media (max-width:767px){.pj-head{min-height:70svh}}
+.pj-title{margin:auto 0;padding:56px 0 24px}
+.pj-title h1{margin:0;max-width:16ch;font-size:clamp(42px,6.2vw,120px);font-weight:600;line-height:1.05;letter-spacing:-.04em}
+.pj-sub{margin:clamp(16px,1.8vw,34px) 0 0;font-size:clamp(18px,1.7vw,32px);font-weight:600}
+.pj-tags{display:grid;grid-template-columns:repeat(2,max-content);column-gap:clamp(32px,6vw,110px);margin-top:clamp(24px,2.4vw,46px);font-size:clamp(10px,.73vw,14px)}
+.pj-scroll{align-self:flex-end}
+.pj-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding-block:clamp(72px,9vw,170px);align-items:start}
+.pj-label{margin:0 0 clamp(20px,2.2vw,42px)}
+.pj-big{margin:0;max-width:26ch;font-size:clamp(22px,2.2vw,42px);font-weight:600;line-height:1.3;letter-spacing:-.015em}
+.pj-btn{margin-top:clamp(28px,3vw,56px)}
+.pj-detail{display:flex;gap:8px;margin:0;padding:clamp(18px,1.6vw,30px) 0;font-size:clamp(13px,.95vw,18px)}
+.pj-detail b{font-weight:700}
+.pj-row{padding:clamp(20px,2vw,38px) 0}
+.pj-row h3{margin:0 0 14px;font-size:clamp(18px,1.35vw,26px);font-weight:600}
+.pj-row p{margin:0;max-width:60ch;color:var(--muted);font-size:clamp(13px,.85vw,16px);line-height:1.55}
+.pj-shots{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.pj-full{grid-column:1/-1}
+.pj-quote{padding-block:clamp(80px,10vw,190px)}
+.pj-quote blockquote{margin:0;max-width:34ch;font-size:clamp(22px,2.3vw,44px);font-weight:600;line-height:1.3;letter-spacing:-.015em}
+.pj-quote p:last-child{margin:clamp(24px,2.4vw,46px) 0 0}
+.pj-quote b{display:block;color:var(--fg)}
+.pj-demo{display:inline;margin-left:12px;padding:2px 8px}
+.pj-next{display:block}
+.pj-next-head{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:clamp(36px,4vw,76px)}
+.pj-next-head h2{margin:0;font-size:clamp(36px,5vw,96px);font-weight:600;letter-spacing:-.035em}
+.pj-next-head p{margin:12px 0 0;font-size:clamp(18px,1.7vw,32px);font-weight:600}
+.pj-arrow{color:var(--dim);transition:color .3s,transform .4s;flex:none}
+.pj-next:hover .pj-arrow{color:var(--brand);transform:translateX(12px)}
+@media (max-width:767px){.pj-two,.pj-shots{grid-template-columns:1fr}.pj-arrow svg{width:48px;height:48px}}

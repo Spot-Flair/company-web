@@ -1,0 +1,7 @@
+.preloader{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:var(--bg);overflow:hidden}
+.pl-stage{position:relative;width:clamp(130px,14vw,230px)}
+.pl-mark{display:block;width:100%;height:auto;overflow:visible}
+.pl-wave{position:absolute;left:26%;top:72%;width:44%;aspect-ratio:1;margin:-22% 0 0 -22%;border:2px solid var(--brand);border-radius:50%;opacity:0;pointer-events:none}
+html.js .pl-mark path{opacity:0}
+html:not(.js) .preloader{display:none}
+

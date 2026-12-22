@@ -1,0 +1,10 @@
+.band{position:relative;overflow:hidden;height:clamp(300px,47vw,900px)}
+.band-move{position:absolute;inset:-16% 0}
+.band-drift img{animation:band-drift 14s ease-in-out infinite alternate}
+@keyframes band-drift{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
+@media (prefers-reduced-motion:reduce){.band-drift img{animation:none}}
+/* Variants */
+.band.band-slim{height:clamp(280px,45vw,880px)}
+.band.band-about{height:auto;aspect-ratio:1916/640}
+.band-about .band-move{inset:-10% 0}
+@media (max-width:767px){.band.band-about{aspect-ratio:4/3}}

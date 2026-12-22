@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SpotFlair — company website
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router, Cache Components) · React 19 · MUI 9 · GSAP 3 · TypeScript.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev         # http://localhost:3000
+npm run build && npm start
+npm run lint
+npm run typecheck
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## SEO and AI search
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- The site address is `https://sortflair.com` (`src/lib/seo.ts`). Canonical links, the sitemap, share cards and structured data all use it; set `NEXT_PUBLIC_SITE_URL` to override it, for example on a staging server.
+- Page titles and descriptions are set with `pageMetadata()` from `src/lib/seo.ts`.
+- `/sitemap.xml`, `/robots.txt`, `/llms.txt`, the share image and the web manifest are generated from `src/app`.
+- Structured data lives in `src/lib/structured-data.ts`. Placeholder social links are left out of it until you replace them.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+```
+src/
+  app/                 Routes only: metadata + which sections a page shows.
+  features/<name>/     Everything that belongs to one area of the site.
+    components/        Its sections and widgets (CSS file beside the component).
+    data.ts            Its content.
+                       about, blog, contact, faq, home, pricing, services,
+                       team, testimonials, works
+  components/          Shared by more than one feature.
+    layout/            Page chrome: header + menu, footer, closing bands, cursor, preloader
+    sections/          PageHero, ParallaxBand, SectionHead, Split2
+    ui/                Small pieces: Media, Field, Breadcrumb, DrawList, Icons, ...
+    animation/         PageAnimations, ScrambleHover, Marquee
+  data/                Site-wide content: site details and navigation, stock media
+  lib/                 GSAP setup and small helpers
+  styles/globals.css   Base styles, type scale and shared classes (buttons, fields, lists)
+  theme/               Colours (single source) and MUI theme
+```
 
-To learn more about Next.js, take a look at the following resources:
+Rules of thumb: a route file imports from `features/` and `components/`; `components/layout`, `sections` and `ui` do not depend on a feature. Feature CSS uses a short class prefix (`.pj-`, `.wl-`) because plain CSS files are global.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Editing content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| What | Where |
+| --- | --- |
+| Email, social links, menu, footer links | `src/data/site.ts` |
+| Projects | `src/features/works/data.ts` |
+| Blog posts | `src/features/blog/data.ts` |
+| Services | `src/features/services/data.ts` |
+| Client reviews | `src/features/testimonials/data.ts` |
+| Office address and phone | `src/features/contact/data.ts` |
+| Colours | `src/theme/colors.ts` |
+| Stock photos and videos | `src/data/media.ts` |
 
-## Deploy on Vercel
+## Animation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Pages are Server Components. They opt in to scroll animation with data attributes (`data-reveal`, `data-split`, `data-parallax`, `data-draw`, ...) handled by `PageAnimations`, which lists them all. `data-cursor="Label"` labels the custom cursor.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Before launch
+
+- Make sure hello@sortflair.com receives mail, and replace the placeholder social links and office details.
+- Connect the contact and comment forms to a backend; today they send nothing.
+- Replace demo reviews and comments, then set `isDemo` to `false`.
+- Replace the concept projects and stock media with your own.

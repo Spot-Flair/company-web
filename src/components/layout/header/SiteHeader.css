@@ -1,0 +1,8 @@
+.burger i{display:block;height:2px;background:currentColor;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.burger:hover i:first-child{transform:translateX(-18%)}
+.burger:hover i:last-child{transform:translateX(18%)}
+header[data-compact="1"] .burger{background:var(--brand)!important;color:var(--fg)!important;padding:14px 10px!important;border-radius:6px}
+header .hdr-item{transition:opacity .5s ease,transform .5s ease}
+header[data-compact="1"] .hdr-item{opacity:0;transform:translateY(-12px);pointer-events:none!important}
+@media (max-width:767px){.hello-text{display:none}}
+

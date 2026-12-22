@@ -1,0 +1,13 @@
+.menu-item{display:flex;align-items:center;gap:20px;width:100%;padding:clamp(14px,1.6vw,30px) 0}
+.menu-num{color:var(--ink-soft);min-width:2.6em}
+.menu-label{flex:1;font-size:clamp(28px,2.6vw,50px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.menu-item:hover .menu-label{color:var(--ink-soft)}
+.menu-item .menu-label{transition:color .3s}
+@media (max-width:1023px){
+  .menu-dark .menu-photo{display:none}
+  .menu-dark .menu-left{display:none}
+  .menu-panel{width:100%!important}
+  .menu-grid{grid-template-columns:1fr!important}
+}
+@media (max-width:767px){.menu-info{order:2;margin-top:12px}}
+

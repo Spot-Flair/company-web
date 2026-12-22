@@ -1,0 +1,10 @@
+.cursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:14px;height:14px;border-radius:50%;
+  background:var(--fg);mix-blend-mode:difference;display:grid;place-items:center;text-align:center;
+  transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.cursor span{font-size:11px;line-height:1.15;opacity:0;color:var(--ink);transition:opacity .2s;max-width:70px}
+.cursor[data-state=link]{width:34px;height:34px;background:transparent;border:1px solid var(--fg)}
+.cursor[data-state=label]{width:clamp(74px,6vw,112px);height:clamp(74px,6vw,112px);background:var(--fg);mix-blend-mode:normal}
+.cursor[data-state=label] span{opacity:1;font-weight:500}
+.cursor[data-state=label][data-tone=brand]{background:var(--brand)}
+.cursor[data-tone=brand] span{color:var(--fg)}
+

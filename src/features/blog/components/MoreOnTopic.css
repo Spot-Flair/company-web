@@ -1,0 +1,9 @@
+.mt{padding:clamp(40px,5vw,100px) 0 clamp(60px,7vw,130px);overflow:hidden}
+.mt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:clamp(30px,3.6vw,70px)}
+.mt-strip{display:flex;align-items:flex-start;gap:var(--gap);overflow-x:auto;padding-inline:var(--pad);scroll-padding-inline:var(--pad);scroll-snap-type:x proximity;scrollbar-width:none;user-select:none}
+.mt-card{flex:0 0 clamp(250px,27.4vw,520px);scroll-snap-align:start}
+.mt-card img{pointer-events:none}
+.mt-card>p{margin:0 0 14px}
+.mt .mt-cap{margin-top:16px}
+.mt .mt-cap h3{font-size:clamp(15px,1.15vw,22px);max-width:20ch;letter-spacing:normal}
+

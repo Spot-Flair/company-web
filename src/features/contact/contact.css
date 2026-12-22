@@ -1,0 +1,25 @@
+.ct-hero{min-height:100svh;padding-top:calc(var(--header-h) + 8px);padding-bottom:clamp(60px,8vw,150px)}
+.ct-two{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);row-gap:40px;align-items:start}
+.ct-intro{margin-top:clamp(60px,9vw,175px)}
+.ct-intro h1,.ct-title{margin:0;font-weight:600;line-height:1.08;letter-spacing:-.035em}
+.ct-intro h1{font-size:clamp(44px,6.1vw,118px)}
+.ct-title{font-size:clamp(40px,5vw,96px)}
+.ct-lead{margin:0 0 clamp(36px,4vw,76px);max-width:46ch;font-size:clamp(16px,1.25vw,24px);font-weight:600;line-height:1.4}
+.ct-mail{overflow:hidden}
+.ct-mail a{display:block;margin-bottom:-.14em;font-family:var(--font-mono),monospace;font-weight:700;text-transform:uppercase;line-height:1;white-space:nowrap;color:var(--brand)}
+.ct-connect{background:var(--brand);color:var(--on-brand);padding:clamp(70px,11vw,210px) 0 clamp(90px,12vw,240px)}
+.ct-connect{--draw-color:color-mix(in srgb, var(--on-brand) 35%, transparent)}
+.ct-social{display:flex;align-items:center;gap:clamp(16px,2vw,36px);padding:clamp(18px,1.6vw,30px) 0;transition:padding .3s}
+.ct-social:hover{padding-left:14px}
+.ct-social .numbered-label{font-size:clamp(16px,1.1vw,21px)}
+.ct-office{padding-block:clamp(80px,10vw,200px)}
+.ct-offices{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.ct-offices h3{margin:0 0 24px;font-size:clamp(18px,1.25vw,24px)}
+.ct-offices p{margin:0 0 24px;line-height:1.8;overflow-wrap:anywhere}
+.ct-offices p span,.ct-offices p a{display:block}
+/* The contact form is set larger than the shared default. */
+.ct-hero .form-grid{column-gap:var(--gap)}
+.ct-hero .field{font-size:clamp(12px,.83vw,16px)}
+.ct-hero .btn{font-size:inherit;font-weight:inherit;line-height:inherit}
+@media (max-width:767px){.ct-two{grid-template-columns:1fr}.ct-offices{grid-template-columns:1fr}}
+

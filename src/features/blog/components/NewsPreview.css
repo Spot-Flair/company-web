@@ -1,0 +1,21 @@
+.np{padding-top:clamp(70px,9.8vw,180px);padding-bottom:clamp(70px,9vw,170px)}
+.np-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:clamp(36px,4.2vw,80px)}
+.np-title{font-size:clamp(44px,5.9vw,112px)!important;line-height:1.05}
+.np-title>span{display:block}
+.np-veil{position:fixed;inset:0;z-index:1200;background:var(--bg-deep);opacity:0;pointer-events:none;transition:opacity .5s}
+.np-veil[data-on=true]{opacity:1;pointer-events:auto}
+.np-all{margin-top:clamp(12px,2.5vw,48px);font-weight:600;white-space:nowrap;font-size:clamp(11px,1.05vw,20px)!important;color:var(--fg)}
+.np-list{list-style:none;margin:0;padding:0}
+.np-row{display:grid;grid-template-columns:1.5fr 1fr;gap:var(--gap);align-items:center;padding:clamp(32px,3.6vw,68px) 0;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.np-meta{margin:0;font-weight:600;font-size:clamp(11px,.88vw,17px)!important}
+.np-name{margin:clamp(10px,1.15vw,22px) 0 clamp(14px,1.5vw,28px);font-size:clamp(22px,2.4vw,46px);line-height:1.2;font-weight:600;letter-spacing:-0.02em;max-width:min(100%,36vw)}
+.np-text{margin:0;max-width:44ch;font-size:clamp(15px,1.05vw,20px)}
+.np-float{position:fixed;left:0;top:0;z-index:1201;width:clamp(220px,21.25vw,420px);aspect-ratio:1;pointer-events:none}
+.np-pic{position:absolute;inset:0;opacity:0;transform:scale(.3);transition:opacity .35s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.np-float[data-on=true] .np-pic{opacity:1;transform:none}
+.np-pic>span{position:absolute;left:50%;top:50%;translate:-50% -50%;width:28%;aspect-ratio:1;font-size:clamp(11px,.88vw,17px);border-radius:50%;background:var(--fg);color:var(--ink);display:grid;place-content:center;text-align:center;font-weight:700;line-height:1.15}
+.cursor[data-tone=hidden]{visibility:hidden}
+@media (hover:hover) and (min-width:1024px){.np-list:hover .np-row:not(:hover){opacity:.3;transform:scale(.96)}}
+@media (min-width:1024px){.np{padding-left:5.7vw;padding-right:5.7vw}}
+@media (max-width:1023px){.np-name{max-width:20ch}.np-row{grid-template-columns:1fr;gap:20px}.np-float{display:none}}
+

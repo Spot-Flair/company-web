@@ -1,0 +1,9 @@
+.jh{padding-top:calc(var(--header-h) + 8px)}
+.jh-row{display:flex;justify-content:space-between;align-items:center;gap:var(--gap);padding:clamp(56px,6vw,115px) 0 clamp(48px,5vw,96px)}
+.jh h1{margin:0;font-size:clamp(58px,8.6vw,166px);font-weight:500;line-height:1;letter-spacing:-.04em}
+.jh sup{font-size:.45em;color:var(--dim);letter-spacing:-.02em;margin-left:.08em;vertical-align:super}
+.jh p{margin:clamp(18px,1.8vw,34px) 0 0;max-width:36ch;font-size:clamp(20px,2.4vw,46px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.jh p span{color:var(--muted)}
+.jh ul{list-style:none;margin:0;padding:0;text-align:right;line-height:1.7}
+@media (max-width:767px){.jh ul{display:none}}
+

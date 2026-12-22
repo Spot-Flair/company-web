@@ -1,0 +1,262 @@
+/* Colours are defined in src/theme/colors.ts and printed by the root layout. */
+:root {
+  --pad: clamp(24px, 5vw, 96px);
+  --gap: clamp(16px, 3.13vw, 60px);
+  --header-h: clamp(72px, 5.2vw, 100px);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: clamp(15px, 0.94vw, 18px);
+  line-height: 1.4;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* ------------ typographic helpers (used by server + client components) ------------ */
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 400;
+  font-size: clamp(11px, 0.73vw, 14px);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.hl {
+  color: var(--muted);
+}
+
+.container {
+  width: 100%;
+  padding-inline: var(--pad);
+}
+
+.h-hero {
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 500;
+  font-size: clamp(40px, 6.5vw, 126px);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.h-xl {
+  font-weight: 500;
+  font-size: clamp(40px, 5vw, 96px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.h-lg {
+  font-weight: 500;
+  font-size: clamp(34px, 3.8vw, 72px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.h-md {
+  font-weight: 600;
+  font-size: clamp(26px, 2.1vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.lead {
+  font-weight: 600;
+  font-size: clamp(16px, 0.94vw, 18px);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.line-top {
+  border-top: 1px solid var(--line);
+}
+
+/* ------------ shared component styles ------------ */
+.breadcrumb { font-size: clamp(9px, 0.62vw, 12px); }
+.breadcrumb-current { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.scroll-hint { display: inline-flex; align-items: center; gap: 8px; }
+
+.section-code { margin: 0; color: var(--dim); font-size: clamp(28px, 2.9vw, 56px); line-height: 1; letter-spacing: 0; }
+.section-code-lg { font-size: clamp(32px, 4vw, 76px); }
+
+.card-caption { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-top: 20px; }
+.card-caption :is(h2, h3) { margin: 0; font-size: clamp(17px, 1.25vw, 24px); font-weight: 600; letter-spacing: -0.01em; }
+
+.draw-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--draw-color, var(--line)); }
+.draw-line { display: block; height: 1px; margin-bottom: -1px; background: var(--draw-color, var(--line)); }
+.draw-clip { overflow: hidden; }
+
+.numbered-index { opacity: 0.6; }
+.numbered-label { flex: 1; font-weight: 600; }
+
+.demo-badge { display: inline-block; border: 1px solid var(--brand); color: var(--brand); padding: 2px 10px; }
+
+/* Buttons: add .btn-brand or .btn-outline for the look. */
+.btn { display: inline-flex; align-items: center; gap: 28px; padding: 14px 18px; border: 0; text-transform: uppercase; cursor: pointer; }
+.btn:disabled { cursor: default; }
+.btn-brand { background: var(--brand); color: var(--on-brand); }
+.btn-outline { background: none; color: var(--fg); border: 1px solid var(--fg); }
+
+.field { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; color: var(--fg); font: inherit; font-family: var(--font-mono), monospace; font-size: clamp(14px, 0.83vw, 16px); padding: clamp(16px, 1.4vw, 26px) 0; }
+.field:focus-visible { outline-offset: 4px; }
+.field-area { min-height: clamp(120px, 10vw, 190px); resize: vertical; }
+
+/* Two columns that stack on phones; .form-wide spans both. */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 3vw, 60px); }
+.form-wide { grid-column: 1 / -1; }
+.form-actions { grid-column: 1 / -1; margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+@media (max-width: 767px) { .form-grid { grid-template-columns: 1fr; } }
+
+/* ------------ scroll-reveal start state (GSAP animates to visible) ------------ */
+html.js [data-reveal] {
+  opacity: 0;
+}
+
+html.reduce [data-reveal],
+html.reduce [data-split] {
+  opacity: 1 !important;
+}
+
+/* ------------ preloader (SSR-rendered, hidden after first view per session) ------------ */
+html.seen .preloader {
+  display: none !important;
+}
+
+/* ------------ cursor only on precise pointers ------------ */
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 11000;
+  background: var(--fg);
+  color: var(--ink);
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* masked line reveal (SplitText) must not clip descenders */
+.split-line {
+  padding-bottom: 0.08em;
+}
+
+.hh-side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: none;
+}
+@media (min-width: 768px) {
+  .hh-side {
+    display: block;
+  }
+}
+
+html.menu-open {
+  overflow: hidden;
+}
+
+/* soft blur along the bottom edge while scrolling */
+.edge-blur {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: clamp(48px, 5vw, 96px);
+  z-index: 700;
+  pointer-events: none;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  mask-image: linear-gradient(to bottom, transparent, #000 75%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 75%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+html[data-edge="1"] .edge-blur {
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .hh .h-hero {
+    font-size: clamp(50px, 6.9vw, 134px);
+  }
+}
+
+@media (max-width: 767px) {
+  .h-hero {
+    font-size: 11.4vw;
+    line-height: 1.06;
+  }
+}

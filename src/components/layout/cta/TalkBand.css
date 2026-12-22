@@ -1,0 +1,12 @@
+.tb{position:relative;isolation:isolate;overflow:hidden;background:var(--brand);color:var(--fg);height:clamp(560px,50vw,900px)}
+.tb-glow{position:absolute;inset:0;background:radial-gradient(50% 45% at 50% 62%,color-mix(in srgb, var(--brand) 90%, transparent),transparent 75%),linear-gradient(to bottom,transparent 30%,var(--brand) 85%)}
+.tb-copy{position:relative;text-align:center;padding:clamp(80px,11vw,200px) var(--pad) 0}
+.tb-copy .cta-eyebrow{margin:0 0 clamp(20px,2.4vw,44px)}
+.tb-copy h2{font-size:clamp(36px,5.3vw,104px)}
+.tb-tags{position:absolute;left:0;right:0;bottom:0;z-index:2;list-style:none;margin:0;padding:0 var(--pad) 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tb-tag{background:var(--fg);color:var(--ink);padding:.95vw 1.4vw;font-size:clamp(12px,1.04vw,19px);font-weight:600;border-radius:3px;white-space:nowrap}
+.tb-live .tb-tags{position:static;display:block;padding:0}
+.tb-live .tb-tag{position:absolute;left:0;top:0;z-index:2;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+.tb-live .tb-tag:active{cursor:grabbing}
+@media (max-width:767px){.tb-tag{padding:10px 13px}}
+

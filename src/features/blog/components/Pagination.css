@@ -1,0 +1,6 @@
+.pg{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:clamp(40px,4vw,76px);font-size:clamp(11px,.88vw,16px)!important}
+.pg button{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:8px 4px;font:inherit;text-transform:uppercase;font-weight:600;color:var(--fg);cursor:pointer}
+.pg button:disabled{opacity:.35;cursor:default}
+.pg>span button{color:var(--dim)}
+.pg>span button[aria-current=page]{color:var(--fg)}
+

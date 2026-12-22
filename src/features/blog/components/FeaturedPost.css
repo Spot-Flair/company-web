@@ -1,0 +1,11 @@
+.ch{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;color:var(--fg)}
+.ch-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,color-mix(in srgb, var(--bg-deep) 20%, transparent),color-mix(in srgb, var(--bg-deep) 60%, transparent))}
+.ch-crumb{padding-top:calc(var(--header-h) + 8px)}
+.ch-body{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-bottom:clamp(36px,5vw,96px)}
+.ch h1{margin:clamp(14px,1.4vw,26px) 0 clamp(18px,1.8vw,34px);max-width:14ch;font-size:clamp(38px,5.2vw,100px);line-height:1.15;font-weight:500;letter-spacing:-.03em}
+.ch p{margin:0;max-width:44ch;font-size:clamp(15px,1.4vw,26px);line-height:1.45}
+.ch-facts{display:grid;justify-items:end;text-align:right;gap:6px;flex:none}
+.ch-tags{display:grid;gap:6px;margin-top:18px}
+.ch-scroll{margin-top:clamp(40px,7vw,130px)}
+@media (max-width:767px){.ch-body{flex-direction:column;align-items:flex-start}.ch-facts{justify-items:start;text-align:left}.ch-tags,.ch-scroll{display:none}}
+

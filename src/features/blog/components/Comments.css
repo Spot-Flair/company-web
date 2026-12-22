@@ -1,0 +1,9 @@
+.cm-h{margin:clamp(48px,4.5vw,86px) 0 16px;font-size:clamp(26px,2.5vw,48px);font-weight:600;letter-spacing:-.03em}
+.cm-demo{margin:0 0 16px}
+.cm-list{list-style:none;margin:0;padding:0}
+.cm-item{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,1.6vw,30px);padding:clamp(24px,2.2vw,42px) 0;border-top:1px solid var(--line)}
+.cm-reply{margin-left:clamp(32px,6.4vw,122px)}
+.cm-avatar{width:clamp(48px,4.9vw,94px);aspect-ratio:1;border-radius:50%;background:var(--surface);display:grid;place-content:center;font-weight:600}
+.cm-date{margin:0}
+.cm-text{margin:0 0 18px;font-size:clamp(14px,.94vw,18px);line-height:1.6}
+.cm-btn{background:none;border:1px solid var(--line);color:var(--fg);padding:10px 14px;display:inline-flex;align-items:center;gap:18px;text-transform:uppercase;cursor:pointer}

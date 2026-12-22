@@ -1,0 +1,5 @@
+.gw{position:relative;overflow:hidden;padding-top:clamp(90px,17vw,330px)}
+.gw-mark{position:absolute;top:0;left:0;right:0;margin-inline:auto;width:clamp(200px,34vw,660px);height:auto;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 100%);mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 100%)}
+.gw-mark path{fill-opacity:.2}
+
