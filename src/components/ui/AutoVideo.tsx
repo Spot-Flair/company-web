@@ -22,8 +22,14 @@ export default function AutoVideo({ src, poster, sizes = "100vw", eager }: Props
       if (entry.isIntersecting) el.play().catch(() => {});
       else el.pause();
     });
-    io.observe(el);
-    return () => io.disconnect();
+    // Videos are heavy, so they wait until the rest of the page has loaded.
+    const watch = () => io.observe(el);
+    if (document.readyState === "complete") watch();
+    else window.addEventListener("load", watch, { once: true });
+    return () => {
+      window.removeEventListener("load", watch);
+      io.disconnect();
+    };
   }, []);
 
   return (

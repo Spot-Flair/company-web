@@ -1,11 +1,11 @@
-.st{background:var(--brand);color:var(--fg);padding:clamp(70px,9vw,175px) 0 clamp(80px,9vw,170px)}
+.st{background:var(--brand-deep);color:var(--fg);padding:clamp(70px,9vw,175px) 0 clamp(80px,9vw,170px)}
 .st-lead{margin:0;max-width:31ch;font-size:clamp(26px,3.6vw,69px);font-weight:600;line-height:1.28;letter-spacing:-.02em}
-.st-lead span{opacity:.6}
+.st-lead span{opacity:.85}
 .st-steps{list-style:none;margin:clamp(44px,4.6vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
 .st-steps li{border-top:1px solid color-mix(in srgb, var(--on-brand) 45%, transparent);padding-top:clamp(22px,2vw,38px)}
 .st-steps h3{display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(22px,2.2vw,40px);font-weight:600}
 .st-steps svg{width:.85em;height:.85em;flex:none}
-.st-steps p{margin:18px 0 0;max-width:38ch;font-size:clamp(14px,1.05vw,19px);line-height:1.5;opacity:.85}
+.st-steps p{margin:18px 0 0;max-width:38ch;font-size:clamp(14px,1.05vw,19px);line-height:1.5;opacity:.95}
 .st-steps p.mono{margin-top:26px;font-size:clamp(11px,.8vw,14px)}
 @media (max-width:767px){.st-steps{grid-template-columns:1fr}}
 

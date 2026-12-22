@@ -16,7 +16,7 @@ export default function FeaturedCases() {
       </Box>
 
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2,1fr)", md: "repeat(3,1fr)" }, gap: "var(--gap)", alignItems: "start" }}>
-        <Link href={`/works/${a.slug}`} data-cursor="View work" data-reveal style={{ display: "block" }}>
+        <Link href={`/works/${a.slug}`} aria-label={a.title} data-cursor="View work" data-reveal style={{ display: "block" }}>
           <Media tone={a.tone} ratio="3/4" sx={{ "@media (min-width:1024px)": { aspectRatio: "533/706" } }} />
         </Link>
         <Link href={`/works/${b.slug}`} data-cursor="View work" data-reveal style={{ display: "block" }}>

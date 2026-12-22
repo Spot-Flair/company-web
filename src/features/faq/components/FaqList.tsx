@@ -5,8 +5,9 @@ import "@/features/faq/faq.css";
 export default function FaqList() {
   return (
     <div>
-      {faqs.map((f) => (
-        <details key={f.question} className="faq line-top" data-reveal="fade">
+      {faqs.map((f, i) => (
+        // The first questions are on screen at once, so they enter with CSS; the rest reveal on scroll.
+        <details key={f.question} className={i < 4 ? "faq line-top enter" : "faq line-top"} data-reveal={i < 4 ? undefined : "fade"}>
           <summary>
             <span>{f.question}</span>
             <Plus />

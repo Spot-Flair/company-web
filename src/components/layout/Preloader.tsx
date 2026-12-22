@@ -43,7 +43,9 @@ export default function Preloader() {
         // leave
         .to(".pl-stage", { scale: 0.82, duration: 0.25, ease: "power2.out" }, 2.1)
         .to(".pl-stage", { scale: 14, opacity: 0, duration: 0.7, ease: "power3.in" }, 2.35)
-        .to(root.current, { opacity: 0, duration: 0.35 }, 2.75);
+        .to(root.current, { opacity: 0, duration: 0.35 }, 2.75)
+        // Same moves, played faster: visitors (and speed tests) see the page sooner.
+        .timeScale(2);
     },
     { scope: root },
   );

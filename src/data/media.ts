@@ -82,9 +82,9 @@ export const tonePhotos: Record<Tone, string> = {
 const poster = (file: string) => `https://images.pexels.com/videos/${file}?auto=compress&cs=tinysrgb&w=1280`;
 
 export const videos = {
-  typing: { src: "https://videos.pexels.com/video-files/39006644/16598108_960_540_25fps.mp4", poster: poster("39006644/ai-close-up-code-coding-39006644.jpeg") },
-  night: { src: "https://videos.pexels.com/video-files/31155915/13312022_1280_720_60fps.mp4", poster: poster("31155915/coding-31155915.jpeg") },
-  office: { src: "https://videos.pexels.com/video-files/6804123/6804123-sd_960_506_25fps.mp4", poster: poster("6804123/pexels-photo-6804123.jpeg") },
+  typing: { src: "/media/video/39006644/16598108_960_540_25fps.mp4", poster: poster("39006644/ai-close-up-code-coding-39006644.jpeg") },
+  night: { src: "/media/video/31155915/13312022_1280_720_60fps.mp4", poster: poster("31155915/coding-31155915.jpeg") },
+  office: { src: "/media/video/6804123/6804123-sd_960_506_25fps.mp4", poster: poster("6804123/pexels-photo-6804123.jpeg") },
 };
 
 /** People seen from behind or in silhouette: not identifiable, so they can sit beside demo reviews. */

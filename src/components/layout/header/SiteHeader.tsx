@@ -57,7 +57,7 @@ export default function SiteHeader() {
       >
         <div className="hdr-item" style={{ pointerEvents: "auto" }}><Logo /></div>
         <nav aria-label="Header" style={{ display: "flex", alignItems: "center", gap: "clamp(16px,2.4vw,46px)" }}>
-          <Link href="/contact" className="mono hdr-item hdr-hello" style={{ pointerEvents: "auto", display: "inline-flex", gap: 8, alignItems: "center", fontSize: "clamp(12px,.94vw,18px)", fontWeight: 500 }}>
+          <Link href="/contact" aria-label="Say hello" className="mono hdr-item hdr-hello" style={{ pointerEvents: "auto", display: "inline-flex", gap: 8, alignItems: "center", fontSize: "clamp(12px,.94vw,18px)", fontWeight: 500 }}>
             <span className="hello-text" data-scramble-hover>Say hello</span> <ArrowUpRight size={16} />
           </Link>
           <button

@@ -13,7 +13,7 @@ export default function ContactHero() {
           happen
         </h1>
         <div>
-          <p className="ct-lead" data-reveal>
+          <p className="ct-lead enter">
             Have questions? We&apos;ve got the answers! Here, you&apos;ll find clear and concise information <span className="hl">about our services, process, and what to expect when working with us. If you need more details, feel free to reach out!</span>
           </p>
           <ContactForm />

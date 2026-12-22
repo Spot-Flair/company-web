@@ -13,8 +13,9 @@ const grid = {
 
 export default function Industries() {
   return (
-    <Box component="section" aria-label="Industries" className="container" sx={{ pb: { xs: 8, md: "clamp(100px,9vw,170px)" } }}>
+    <Box component="section" aria-labelledby="industries-title" className="container" sx={{ pb: { xs: 8, md: "clamp(100px,9vw,170px)" } }}>
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2,1fr)", md: "repeat(3,1fr)" }, gap: "var(--gap)" }}>
+        <h2 id="industries-title" className="sr-only">Industries we work with</h2>
         {industries.map((c) => (
           <Box
             key={c.id}

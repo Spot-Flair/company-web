@@ -9,6 +9,7 @@ export default function Studio() {
       <p className="lead" data-reveal style={{ fontSize: "clamp(22px,2.2vw,42px)", lineHeight: 1.2, letterSpacing: "-0.02em", maxWidth: "28ch" }}>
         We are SpotFlair, a software startup working with clients around the world. <span className="hl">We help businesses stand out and thrive in the modern landscape, offering modern and visually impactful solutions that set your brand apart.</span>
       </p>
+      <h2 className="sr-only">How we work</h2>
       <Box component="ol" sx={{ listStyle: "none", p: 0, m: "clamp(40px,5vw,90px) 0 0", display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3,1fr)" }, columnGap: "var(--gap)" }}>
         {process.map((step, i) => (
           <li key={step.title} className="line-top" data-reveal style={{ padding: "22px 0" }}>

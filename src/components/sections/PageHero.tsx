@@ -24,9 +24,9 @@ export default function PageHero({ current, title, sub, tags, count, label, cent
           {title}
           {count != null && <sup className="mono" style={{ fontSize: "0.32em", color: "var(--dim)", marginLeft: 8, letterSpacing: 0, verticalAlign: "super" }}>({count})</sup>}
         </h1>
-        {sub && <p className="lead" data-reveal style={{ fontSize: "clamp(18px,1.5vw,28px)", maxWidth: "26ch" }}>{sub}</p>}
+        {sub && <p className="lead enter" style={{ fontSize: "clamp(18px,1.5vw,28px)", maxWidth: "26ch" }}>{sub}</p>}
         {tags && (
-          <Box component="ul" data-reveal="fade" className="mono muted" sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gridTemplateColumns: "repeat(2,max-content)", columnGap: "clamp(24px,4vw,80px)", rowGap: 0 }}>
+          <Box component="ul" className="mono muted enter" sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gridTemplateColumns: "repeat(2,max-content)", columnGap: "clamp(24px,4vw,80px)", rowGap: 0 }}>
             {tags.map((t) => <li key={t}>{t}</li>)}
           </Box>
         )}

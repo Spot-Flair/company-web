@@ -5,7 +5,7 @@ import type { Plan } from "@/features/pricing/data";
 
 export default function PlanCard({ plan }: { plan: Plan }) {
   return (
-    <Box component="article" data-reveal sx={{ background: plan.featured ? "var(--surface)" : "transparent", border: "1px solid var(--line)", p: "clamp(24px,2vw,40px)", display: "flex", flexDirection: "column", gap: 3 }}>
+    <Box component="article" className="enter" sx={{ background: plan.featured ? "var(--surface)" : "transparent", border: "1px solid var(--line)", p: "clamp(24px,2vw,40px)", display: "flex", flexDirection: "column", gap: 3 }}>
       <h2 className="h-md">{plan.name}</h2>
       <p className="muted" style={{ margin: 0, minHeight: "4.2em" }}>{plan.desc}</p>
       <p style={{ margin: 0, display: "flex", alignItems: "baseline", gap: 4 }}>
